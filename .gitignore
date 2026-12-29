@@ -26,3 +26,6 @@ wheels/
 .phantom_manifest.json
 .vscode/
 .idea/
+
+# Security & cache hygiene
+security-artifacts/

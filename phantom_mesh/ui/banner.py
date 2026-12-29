@@ -15,9 +15,17 @@ try:
 except Exception:
     pass
 
-# Enable ANSI escape sequences on Windows if needed
+# Enable ANSI escape sequences on Windows via Win32 console API (no shell spawn)
 if os.name == 'nt':
-    os.system('')
+    try:
+        import ctypes
+        _kernel32 = ctypes.windll.kernel32
+        _handle = _kernel32.GetStdHandle(-11)  # STD_OUTPUT_HANDLE
+        _mode = ctypes.c_uint32()
+        if _kernel32.GetConsoleMode(_handle, ctypes.byref(_mode)):
+            _kernel32.SetConsoleMode(_handle, _mode.value | 0x0004)  # ENABLE_VIRTUAL_TERMINAL_PROCESSING
+    except Exception:
+        pass
 
 class Colors:
     RESET = "\033[0m"
